@@ -1,13 +1,24 @@
 const fs = require("fs/promises");
 
-const findUser = (req, res) => {
-    res.json({ messagem: "metodo get" });
+const findUser = async (req, res) => {
+    const { id } = req.params;
+
+    const dados = await fs.readFile("./db.json");
+    const dadosConvertidos = JSON.parse(dados);
+
+    if (!id) {
+        res.status(200).json({ messagem: dadosConvertidos });
+    } else {
+        const encontrado = dadosConvertidos.find(user => user.id === id);
+        if(!encontrado?.id){
+            return res.status(404).json({ messagem: "Usuário não existe na base de dados" });
+        }
+        res.status(200).json({ messagem: encontrado });
+    }
 }
 
 const createUser = async (req, res) => {
     const newUser = req.body
-
-    if (!newUser?.nome) return res.json({ messagem: "nome obrigatorio" });
 
     console.log("body: ", newUser);
     const id = crypto.randomUUID();
@@ -19,11 +30,21 @@ const createUser = async (req, res) => {
 
     await fs.writeFile("./db.json", JSON.stringify(dadosConvertidos));
 
-    res.json({ messagem: dadosConvertidos });
+    res.status(201).json({ messagem: dadosConvertidos });
 }
 
-const alterUser = (req, res) => {
-    res.json({ messagem: "metodo put" });
+const alterUser = async (req, res) => {
+    const { id } = req.params;
+    const dadosDoUsuario = req.body;
+
+    const dados = await fs.readFile("./db.json");
+    const dadosConvertidos = JSON.parse(dados);
+
+    const newData = dadosConvertidos.map(user => user.id === id ? {...user, ...dadosDoUsuario} : user);
+
+    await fs.writeFile("./db.json", JSON.stringify(newData));
+
+    res.status(201).json({ messagem: `Usuario de id ${id} foi alterado` });
 }
 
 const deleteUser = async (req, res) => {
@@ -36,7 +57,7 @@ const deleteUser = async (req, res) => {
 
     await fs.writeFile("./db.json", JSON.stringify(newData));
 
-    res.json({ messagem: `Usuario de id ${id} foi excluido` });
+    res.status(204).json({ messagem: `Usuario de id ${id} foi excluido` });
 }
 
 module.exports = {
