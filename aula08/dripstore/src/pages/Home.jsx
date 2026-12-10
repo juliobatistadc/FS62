@@ -16,9 +16,9 @@ function Home() {
     return (
         <>
             <ProductSection />
-            <Filter />
-            <Slide imgs={lista} width={500} temporizador={0.5} showIndice={true} />
-            <Slide imgs={lista} width={500} temporizador={0.5}  />
+            {/* <Filter /> */}
+            {/* <Slide imgs={lista} width={500} temporizador={0.5} showIndice={true} />
+            <Slide imgs={lista} width={500} temporizador={0.5}  /> */}
         </>
     )
 }
