@@ -36,7 +36,8 @@ async function findProduct(id) {
 async function findProductImage(id) {
     try {
         const productDB = await Product.findOne({where: {id: id}, include: Images});
-        console.log(productDB);
+        const a = JSON.stringify(productDB)
+        console.log(a);
     } catch (e) {
         console.log(e.message)
     }
