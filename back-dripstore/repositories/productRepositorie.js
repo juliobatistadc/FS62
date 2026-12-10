@@ -20,7 +20,7 @@ const getAllProducts = async (req, res) => {
     const offset = newLimit * (page - 1);
 
     try {
-        const productsDB = await Product.findAll({limit: newLimit, offset: offset});
+        const productsDB = await Product.findAll({limit: newLimit, offset: offset, attributes: ['id', 'name', 'price', 'discount']});
 
         if (!productsDB) return res.json({ success: false, message: productsDB })
 
