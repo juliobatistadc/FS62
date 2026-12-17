@@ -30,7 +30,18 @@ const getAllProducts = async (req, res) => {
     }
 }
 
+const createProduct = async (req, res) => {
+    const newProduct = req.body;
+    try{
+        const productDB = await Product.create(newProduct);
+        res.json({success: true, product: productDB})
+    } catch(e){
+        res.json({success: false, message: e.message})
+    }
+}
+
 module.exports = {
     getOneProduct,
-    getAllProducts
+    getAllProducts,
+    createProduct
 }
