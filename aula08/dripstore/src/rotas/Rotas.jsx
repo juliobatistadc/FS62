@@ -5,6 +5,7 @@ import Layout from "../components/Layout.jsx"
 import ProductDescription from "../pages/ProductDescription.jsx"
 import { UseBusca } from "../customHooks/useBusca.jsx"
 import ProductList from "../pages/ProductList.jsx"
+import CreateProduct from "../components/CreateProduct.jsx"
 
 function Rotas() {
     return (
@@ -17,6 +18,7 @@ function Rotas() {
                             <Route path="cadastrar" element={<Register />} />
                             <Route path="product-list/:termoBusca" element={<ProductList />} />
                             <Route path="product-description/:id" element={<ProductDescription />} />
+                            <Route path="create" element={<CreateProduct />} />
                         </Route>
                         <Route path="*" element={<Home />} />
                     </Routes>
